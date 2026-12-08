@@ -1,0 +1,28 @@
+.band {
+  position: absolute;
+  left: 50%;
+  top: 20%;
+  width: 100vw;
+  height: 60%;
+  transform: translateX(-50%);
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #bccf91 0%, #dce6bf 52%, #e9e9c9 100%);
+}
+
+.bandCarousel {
+  top: 22%;
+  height: 56%;
+}
+
+@media (max-width: 760px) {
+  .band {
+    top: 26%;
+    height: 48%;
+  }
+
+  .bandCarousel {
+    top: 24%;
+    height: 52%;
+  }
+}

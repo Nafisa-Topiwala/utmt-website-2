@@ -1,0 +1,296 @@
+/* --------------------------------------------------------------------------
+   Site Footer — matches Images of our website/footer.jpeg.
+   Warm olive-green upper-left transitioning smoothly through rich forest
+   green in the centre to deep natural green on the right and bottom.
+   -------------------------------------------------------------------------- */
+.footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(44px, 4.2vw, 64px) clamp(20px, 2.2vw, 28px);
+  color: var(--cream);
+  background:
+    radial-gradient(58% 82% at 0% 0%, rgb(100 123 53 / 0.42) 0%, rgb(86 110 46 / 0.24) 42%, rgb(67 91 41 / 0) 74%),
+    linear-gradient(90deg, #586f30 0%, #3b5224 38%, #2a401a 72%, #223616 100%);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* Original landscape artwork positioned between the social row and copyright bar */
+.landscapeLayer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(46px, 4.6vw, 62px);
+  height: clamp(84px, 10.5vw, 146px);
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 86%, transparent 100%);
+}
+
+.landscapeImage {
+  object-fit: cover;
+  object-position: center bottom;
+  opacity: 0.92;
+}
+
+/* ---------- Top 4-column grid ---------- */
+.topGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.22fr) minmax(0, 0.92fr) minmax(0, 0.88fr);
+  column-gap: clamp(24px, 2.8vw, 44px);
+  align-items: stretch;
+  padding-bottom: clamp(38px, 4vw, 54px);
+}
+
+.brandCol,
+.col {
+  position: relative;
+}
+
+/* Visible, consistent-height vertical dividers between columns on desktop */
+@media (min-width: 960px) {
+  .col {
+    padding-left: clamp(24px, 2.6vw, 40px);
+  }
+
+  .col::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.25rem;
+    bottom: 0.25rem;
+    width: 1px;
+    background: rgb(226 234 198 / 0.34);
+  }
+}
+
+.brandName {
+  font-family: var(--font-body);
+  font-size: clamp(1.75rem, 1.4rem + 0.85vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+  color: #ffffff;
+}
+
+.brandLine {
+  display: block;
+}
+
+.brandTagline {
+  margin-top: 1.15rem;
+  max-width: 16.5rem;
+  font-size: 0.95rem;
+  line-height: 1.56;
+  color: rgb(248 244 233 / 0.9);
+  text-wrap: pretty;
+}
+
+.heading {
+  font-family: var(--font-body);
+  font-size: clamp(1.1rem, 1.02rem + 0.24vw, 1.24rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
+  color: #ffffff;
+  margin-bottom: 1.15rem;
+}
+
+.address {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  font-style: normal;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: rgb(248 244 233 / 0.9);
+}
+
+.addressLine {
+  display: block;
+}
+
+.metaIcon {
+  flex: none;
+  margin-top: 0.2rem;
+  color: rgb(242 246 226 / 0.92);
+}
+
+.linkList,
+.contactList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.82rem;
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.72rem;
+  font-size: 0.95rem;
+  line-height: 1.48;
+  color: rgb(248 244 233 / 0.9);
+  transition: color 0.25s var(--ease-out);
+}
+
+.textLink:hover {
+  color: var(--honey);
+}
+
+.linkArrow {
+  flex: none;
+  color: rgb(232 239 207 / 0.86);
+  transition:
+    color 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out);
+}
+
+.textLink:hover .linkArrow {
+  color: var(--honey);
+  transform: translate(2px, -2px);
+}
+
+/* ---------- Middle bar: social & closing tagline ---------- */
+.middleBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  padding-block: clamp(22px, 2.4vw, 30px);
+  border-top: 1px solid rgb(226 234 198 / 0.34);
+}
+
+.socialGroup,
+.taglineGroup {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.2vw, 28px);
+}
+
+.socialHeading {
+  font-size: clamp(1.06rem, 1rem + 0.18vw, 1.16rem);
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.vDivider {
+  width: 1px;
+  height: 2.25rem;
+  background: rgb(226 234 198 / 0.34);
+}
+
+.socialList {
+  display: flex;
+  align-items: center;
+  gap: 0.82rem;
+}
+
+.socialButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1.25px solid rgb(248 244 233 / 0.44);
+  color: #f8f4e9;
+  background: rgb(248 244 233 / 0.04);
+  transition:
+    color 0.25s var(--ease-out),
+    border-color 0.25s var(--ease-out),
+    background-color 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out);
+}
+
+.socialButton:hover {
+  color: var(--honey);
+  border-color: var(--honey);
+  background: rgb(255 182 0 / 0.1);
+  transform: translateY(-1px);
+}
+
+.closingTagline {
+  font-size: 0.98rem;
+  font-style: italic;
+  color: rgb(248 244 233 / 0.92);
+  white-space: nowrap;
+}
+
+/* Dedicated open space below the social row for the landscape horizon artwork */
+.horizonSpace {
+  height: clamp(68px, 8.5vw, 118px);
+}
+
+/* ---------- Bottom bar: copyright & privacy ---------- */
+.bottomBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-top: clamp(16px, 1.8vw, 22px);
+  border-top: 1px solid rgb(226 234 198 / 0.34);
+}
+
+.legalText,
+.privacyLink {
+  font-size: 0.88rem;
+  color: rgb(248 244 233 / 0.84);
+}
+
+.privacyLink {
+  transition: color 0.25s var(--ease-out);
+}
+
+.privacyLink:hover {
+  color: var(--honey);
+}
+
+/* ---------- Responsive: tablet ---------- */
+@media (max-width: 959px) {
+  .topGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem 2.5rem;
+  }
+
+  .horizonSpace {
+    height: clamp(48px, 7vw, 80px);
+  }
+}
+
+/* ---------- Responsive: mobile ---------- */
+@media (max-width: 600px) {
+  .topGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .middleBar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .socialGroup {
+    flex-wrap: wrap;
+    row-gap: 0.85rem;
+  }
+
+  .vDivider {
+    display: none;
+  }
+
+  .closingTagline {
+    white-space: normal;
+  }
+
+  .horizonSpace {
+    height: 40px;
+  }
+}

@@ -1,0 +1,177 @@
+/* --------------------------------------------------------------------------
+   Our Purpose — one editorial composition.
+   Text block (eyebrow · heading · hairline + paragraph) set against the
+   silhouette photograph. Background: warm ivory with honey light. Both edges
+   land on pure --cream: the hero's cream swell above, and the ivory veil that
+   opens Our Approach below.
+   -------------------------------------------------------------------------- */
+.purpose {
+  position: relative;
+  z-index: 1; /* the wing may rise over the hero's swell */
+  isolation: isolate;
+  /* The wing layer's mask box reaches past the photo; never let it cause
+     sideways scroll (vertical stays visible so the wing can rise above). */
+  overflow-x: clip;
+  padding-block: clamp(18px, 1.6vw, 22px) clamp(84px, 8.2vw, 126px);
+  background: var(--cream);
+}
+
+.bottomTransition {
+  height: clamp(100px, 10.5vw, 162px);
+  z-index: -1;
+}
+
+/* Atmosphere: predominantly warm ivory. Honey light pools softly on the left
+   behind the heading and is echoed, fainter, low on the right — two very wide
+   ellipses anchored off-canvas so no circle ever reads. No green here: the
+   botanical palette belongs to Our Approach, which keeps the two sections
+   distinct. */
+.wash {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(84% 155% at -10% 35%, rgb(255 190 64 / 0.24) 0%, rgb(255 206 112 / 0.12) 40%, rgb(255 206 112 / 0) 68%),
+    radial-gradient(72% 145% at 108% 82%, rgb(255 200 96 / 0.16) 0%, rgb(255 210 130 / 0) 64%),
+    linear-gradient(97deg, #fbf0d7 0%, #faf1de 28%, var(--cream) 52%, #faf2e0 78%, #f8edd6 100%);
+  /* full strength through the content, landing on pure cream at both edges */
+  -webkit-mask: linear-gradient(180deg, transparent 0%, #000 32%, #000 72%, transparent 100%);
+  mask: linear-gradient(180deg, transparent 0%, #000 32%, #000 72%, transparent 100%);
+}
+
+/* ---------- Composition ---------- */
+.spread {
+  display: grid;
+  grid-template-columns: auto minmax(0, 34rem);
+  justify-content: space-between;
+  align-items: center;
+  column-gap: clamp(28px, 3vw, 46px);
+}
+
+.text {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 18rem);
+  grid-template-areas:
+    "eyebrow ."
+    "title   lede";
+  column-gap: clamp(22px, 2.3vw, 32px);
+  row-gap: 0.85rem;
+}
+
+.eyebrow {
+  grid-area: eyebrow;
+}
+
+.title {
+  grid-area: title;
+  /* Wrap at the longest word ("Livelihoods,") so the column hugs the type */
+  width: min-content;
+  /* ≈9% under the shared --fs-h2, for this denser editorial layout */
+  font-size: clamp(1.9rem, 1.2rem + 1.85vw, 2.82rem);
+  line-height: 0.99;
+  letter-spacing: -0.008em;
+}
+
+.title > * {
+  display: block;
+}
+
+.title em {
+  color: var(--olive);
+}
+
+/* Paragraph hangs off a hairline, centred on the heading's lines (not the eyebrow) */
+.lede {
+  grid-area: lede;
+  align-self: center;
+  display: flex;
+  gap: clamp(18px, 1.8vw, 24px);
+}
+
+.divider {
+  flex: none;
+  width: 1px;
+  /* trims to the paragraph's x-height-to-baseline span so it reads as part of the text */
+  margin-block: 0.45em 0.5em;
+  background: rgb(67 91 41 / 0.34);
+  transform-origin: 50% 0;
+}
+
+.body {
+  font-size: var(--fs-body);
+  line-height: 1.58;
+  color: var(--text);
+  text-wrap: pretty;
+}
+
+.media {
+  min-width: 0;
+}
+
+/* ---------- Reveal choreography (opacity/transform only) ---------- */
+
+/* Heading lines rise a short distance, one after another */
+:global(.js) .line[data-reveal]:not(:global(.is-visible)) {
+  transform: translate3d(0, 0.4em, 0);
+}
+
+/* Hairline draws downward */
+:global(.js) .divider[data-reveal]:not(:global(.is-visible)) {
+  transform: scaleY(0);
+}
+
+/* Photograph settles in: faint scale, longer and softer than the type */
+:global(.js) .media[data-reveal] {
+  transition-duration: 1500ms;
+}
+
+:global(.js) .media[data-reveal]:not(:global(.is-visible)) {
+  transform: scale(0.985);
+}
+
+/* ---------- Mid widths: text block stacks, photograph keeps its weight ---------- */
+@media (max-width: 1100px) {
+  .spread {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+    justify-content: stretch;
+    column-gap: clamp(28px, 4vw, 44px);
+  }
+
+  .text {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "eyebrow"
+      "title"
+      "lede";
+    row-gap: 0.85rem;
+  }
+
+  .lede {
+    margin-top: 0.35rem;
+  }
+
+  .divider {
+    display: none;
+  }
+
+  .body {
+    max-width: 22rem;
+  }
+}
+
+/* ---------- Mobile: stacked spread ---------- */
+@media (max-width: 700px) {
+  .purpose {
+    padding-block: 26px 22px;
+  }
+
+  .spread {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.75rem;
+  }
+
+  .body {
+    max-width: 30rem;
+  }
+}

@@ -1,0 +1,603 @@
+/* =========================================================
+   UTMT Society — Our Team (Blog-Unified Editorial System)
+   ========================================================= */
+
+.pageRoot {
+  --forest: #293e1c;
+  --olive: #435b29;
+  --sage: #e8efcf;
+  --cream: #f8f4e9;
+  --honey: #ffb600;
+
+  --line: rgb(67 91 41 / 0.18);
+  --text: #34452a;
+  --text-soft: rgb(52 69 42 / 0.88);
+
+  --font-display: var(--font-lora, "Lora", Georgia, "Times New Roman", serif);
+  --font-text: var(--font-lato, "Lato", "Helvetica Neue", Arial, sans-serif);
+  --fs-body: clamp(0.98rem, 0.94rem + 0.18vw, 1.08rem);
+  --lh-body: 1.65;
+
+  --radius-pill: 999px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  font-family: var(--font-text);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text);
+  background: linear-gradient(180deg, #faf5e9 0%, #faf5e9 78%, #edf1db 91%, #e3ebc8 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Static, art-directed honey & botanical-sage organic gradient forms matching Blog & Case Studies */
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.pageRoot img {
+  display: block;
+  max-width: 100%;
+}
+
+.pageRoot h1,
+.pageRoot h3 {
+  margin: 0;
+}
+
+.pageRoot ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+
+.eyebrow::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--honey);
+}
+
+.ruleHoney {
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin: 18px auto 18px;
+  border-radius: 2px;
+  background: var(--honey);
+}
+
+/* ---------- Intro ---------- */
+.teamIntro {
+  padding: clamp(112px, 10vw, 144px) 0 clamp(18px, 2.2vw, 28px);
+}
+
+.teamIntroInner {
+  text-align: center;
+}
+
+.teamIntroTitle {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.2rem, 1.45rem + 2vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--forest);
+}
+
+.teamIntroLead {
+  max-width: 620px;
+  margin: 0 auto;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+/* ---------- Category selector ---------- */
+.team {
+  position: relative;
+  padding: 8px 0 clamp(138px, 13.5vw, 196px);
+}
+
+.teamFilter {
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 4px 0;
+}
+
+.teamFilter::-webkit-scrollbar {
+  display: none;
+}
+
+.teamFilterList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.teamFilterBtn {
+  min-height: 38px;
+  padding: 7px 16px;
+  border: 1px solid rgb(67 91 41 / 0.22);
+  border-radius: var(--radius-pill);
+  background: #fbf8ef;
+  color: var(--forest);
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: 0.84rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.teamFilterBtn:hover {
+  border-color: var(--honey);
+  background: #ffffff;
+}
+
+.teamFilterBtn[aria-pressed="true"] {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--cream);
+}
+
+.teamFilterNote {
+  max-width: 640px;
+  min-height: 1.5em;
+  margin: 12px auto 0;
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--text-soft);
+}
+
+/* ---------- Curved carousel with Blog-style unified cards ---------- */
+.carousel {
+  position: relative;
+  margin-top: 8px;
+}
+
+.carouselTrack {
+  --card-w: clamp(248px, 20vw, 290px);
+  --gap: clamp(20px, 2.2vw, 30px);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap);
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 36px 0 34px;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  cursor: grab;
+  transition: opacity 0.22s var(--ease);
+}
+
+.carouselTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.carouselTrack:focus-visible {
+  outline: 3px solid var(--honey);
+  outline-offset: -3px;
+}
+
+.carouselTrack.isDragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.carouselTrack.isStatic {
+  justify-content: center;
+  cursor: default;
+}
+
+.carouselTrack.isSwitching {
+  opacity: 0;
+}
+
+.member {
+  position: relative;
+  flex: 0 0 var(--card-w);
+  transform-origin: 50% 45%;
+  will-change: transform;
+  filter: drop-shadow(0 14px 26px rgb(28 45 18 / 0.16));
+  transition: filter 0.35s var(--ease);
+}
+
+.member:hover {
+  filter: drop-shadow(0 22px 38px rgb(28 45 18 / 0.24));
+}
+
+.member.isIn {
+  animation: member-in 0.45s var(--ease) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes member-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Exact UTMT brand silhouette: diagonally cut top-left & bottom-right, rounded top-right & bottom-left */
+.memberCard {
+  --cx: 28px;
+  --cy: 30px;
+  position: relative;
+  width: 100%;
+  height: 380px;
+  overflow: hidden;
+  background: var(--forest);
+  clip-path: polygon(
+    var(--cx) 0,
+    calc(100% - 16px) 0,
+    calc(100% - 8px) 2.2px,
+    calc(100% - 2.2px) 8px,
+    100% 16px,
+    100% calc(100% - var(--cy)),
+    calc(100% - var(--cx)) 100%,
+    16px 100%,
+    8px calc(100% - 2.2px),
+    2.2px calc(100% - 8px),
+    0 calc(100% - 16px),
+    0 var(--cy)
+  );
+  transition: transform 0.35s var(--ease);
+}
+
+.member:hover .memberCard {
+  transform: translateY(-3px);
+}
+
+.memberMediaWrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--sage);
+}
+
+.memberImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  pointer-events: none;
+  filter: brightness(1.02) contrast(1.04);
+  transition: transform 0.6s var(--ease), filter 0.45s var(--ease);
+}
+
+.member[data-ar="landscape"] .memberImg {
+  object-position: 50% 18%;
+}
+
+.member:hover .memberImg {
+  transform: scale(1.03);
+}
+
+.member.isOpen .memberImg {
+  filter: blur(2.5px) brightness(0.72) saturate(0.84);
+  transform: scale(1.02);
+}
+
+/* Concentrated lower forest-green gradient matching StoryCarousel */
+.memberScrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgb(24 40 16 / 0) 0%,
+    rgb(24 40 16 / 0) 36%,
+    rgb(28 46 18 / 0.58) 54%,
+    rgb(24 40 15 / 0.94) 70%,
+    #182a0f 100%
+  );
+}
+
+/* Full-card deep forest-green reading overlay when expanded */
+.memberReadOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    155deg,
+    rgb(41 62 28 / 0.88) 0%,
+    rgb(28 45 18 / 0.92) 52%,
+    rgb(20 33 13 / 0.95) 100%
+  );
+  transition: opacity 0.45s var(--ease);
+}
+
+.member.isOpen .memberReadOverlay {
+  opacity: 1;
+}
+
+.memberContent {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.5rem 1.35rem 1.3rem;
+  color: var(--cream);
+}
+
+.member.isOpen .memberContent {
+  justify-content: space-between;
+}
+
+.memberName {
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.24;
+  color: #ffffff;
+  margin-bottom: 0.28rem;
+}
+
+.memberRole {
+  margin: 0 0 0.7rem;
+  font-size: 0.84rem;
+  line-height: 1.42;
+  color: rgb(248 244 233 / 0.84);
+}
+
+.member.isOpen .memberRole {
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.55rem;
+  border-bottom: 1px solid rgb(255 182 0 / 0.35);
+}
+
+/* Expandable bio */
+.expand {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease);
+}
+
+.expand.isOpen {
+  grid-template-rows: 1fr;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.expandInner {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0s linear 0.45s, opacity 0.38s var(--ease);
+  opacity: 0;
+}
+
+.expand.isOpen .expandInner {
+  visibility: visible;
+  opacity: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-right: 4px;
+  transition-delay: 0.06s;
+}
+
+.memberBio p {
+  margin: 0 0 10px;
+  font-size: 0.84rem;
+  line-height: 1.56;
+  color: rgb(248 244 233 / 0.94);
+}
+
+.memberToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  align-self: flex-start;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: #ffffff;
+  transition: color 0.22s var(--ease);
+}
+
+.memberArrow {
+  color: var(--honey);
+  display: inline-block;
+  transition: transform 0.25s var(--ease);
+}
+
+.memberToggle:hover {
+  color: var(--honey);
+}
+
+.memberToggle:hover .memberArrow {
+  transform: translateX(3px);
+}
+
+.memberArrowOpen {
+  transform: rotate(90deg);
+}
+
+.memberToggle:hover .memberArrowOpen {
+  transform: rotate(90deg) translateX(2px);
+}
+
+/* Branded circular directional controls */
+.carouselControls {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.carouselBtn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgb(67 91 41 / 0.28);
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--forest);
+  cursor: pointer;
+  transition:
+    color 280ms var(--ease),
+    border-color 280ms var(--ease);
+}
+
+.carouselBtn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(140deg, var(--olive) 0%, var(--forest) 100%);
+  opacity: 0;
+  transition: opacity 280ms var(--ease);
+}
+
+.carouselBtn:hover {
+  color: var(--honey);
+  border-color: transparent;
+}
+
+.carouselBtn:hover::before {
+  opacity: 1;
+}
+
+.carouselBtn:focus-visible {
+  outline: 2px solid var(--honey);
+  outline-offset: 3px;
+}
+
+.carouselBtn svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 280ms var(--ease);
+}
+
+.carouselBtnPrev:hover svg {
+  transform: translateX(-3.5px);
+}
+
+.carouselBtnNext:hover svg {
+  transform: translateX(3.5px);
+}
+
+/* Accessible pause mechanism available on keyboard focus only */
+.carouselPauseFocusOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.carouselPauseFocusOnly:focus-visible {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgb(67 91 41 / 0.28);
+  background: var(--cream);
+  color: var(--forest);
+  font-family: var(--font-text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carouselBtn,
+  .carouselBtn::before,
+  .carouselBtn svg {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.carouselControls.isHidden {
+  visibility: hidden;
+}
+
+.teamFooterHills {
+  height: clamp(108px, 11.11vw, 176px);
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+  .teamIntro {
+    padding-top: 102px;
+  }
+  .teamFilterList {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+  }
+  .teamFilterBtn {
+    min-height: 42px;
+  }
+  .carouselTrack {
+    --card-w: 68vw;
+    padding: 28px 0 26px;
+  }
+  .memberCard {
+    --cx: 22px;
+    --cy: 24px;
+    height: 360px;
+  }
+  .memberContent {
+    height: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .member.isIn {
+    animation: none;
+  }
+}

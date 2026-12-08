@@ -1,0 +1,24 @@
+.dot {
+  position: absolute;
+  z-index: 2;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.honey {
+  background: var(--honey, #ffb600);
+}
+
+.botanical {
+  background: var(--olive-light, #7a8f47);
+}
+
+.slate {
+  background: #6b889c;
+}
+
+@media (max-width: 760px) {
+  .hideOnMobile {
+    display: none;
+  }
+}

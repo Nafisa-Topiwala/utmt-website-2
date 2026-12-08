@@ -1,0 +1,943 @@
+/* --------------------------------------------------------------------------
+   Gujarat Programme Page — Balanced Editorial Composition
+   -------------------------------------------------------------------------- */
+.page {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background: #faf5e9;
+  color: var(--text);
+}
+
+/* ---------- Shared Eyebrow ---------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-bottom: 0.7rem;
+}
+
+.eyebrowDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--honey);
+  flex: none;
+}
+
+.eyebrowLight {
+  color: rgb(248 244 233 / 0.9);
+}
+
+/* ---------- 1. Geography-Led Hero ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(106px, 8.8vw, 128px) clamp(24px, 3vw, 40px);
+  background:
+    radial-gradient(46% 56% at 18% 42%, rgb(255 182 0 / 0.11), transparent 72%),
+    radial-gradient(46% 58% at 78% 48%, rgb(138 157 96 / 0.16), transparent 74%),
+    #faf5e9;
+}
+
+.heroBgMap {
+  position: absolute;
+  right: 2%;
+  top: 8%;
+  width: clamp(360px, 44vw, 580px);
+  aspect-ratio: 600 / 480;
+  z-index: -1;
+  pointer-events: none;
+  background: rgb(107 134 74 / 0.14);
+  -webkit-mask: url("/shapes/gujarat-map.svg") center / contain no-repeat;
+  mask: url("/shapes/gujarat-map.svg") center / contain no-repeat;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  gap: clamp(20px, 2.8vw, 38px);
+  align-items: center;
+}
+
+.heroTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 1.5rem + 2.3vw, 3.35rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--forest);
+  margin: 0;
+}
+
+.heroTitle em {
+  font-style: italic;
+  color: var(--olive);
+}
+
+.heroTitleAccent {
+  display: block;
+  width: 44px;
+  height: 3px;
+  margin: 0.9rem 0 1.05rem;
+  border-radius: 999px;
+  background: var(--honey);
+}
+
+.heroLead {
+  max-width: 30rem;
+  font-size: clamp(0.99rem, 0.95rem + 0.16vw, 1.06rem);
+  line-height: 1.66;
+  color: var(--text);
+  margin-bottom: 1.35rem;
+}
+
+/* Rounded Pill Honey CTA reusing homepage Button component */
+.heroCta {
+  border-radius: 9999px;
+  padding: 0.9rem 1.7rem;
+  background: linear-gradient(135deg, #ffca38 0%, #ffb600 55%, #ef9f00 100%);
+  color: var(--forest);
+  box-shadow: 0 8px 20px -10px rgb(41 62 28 / 0.22);
+}
+
+.heroCtaInner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.heroCtaArrow {
+  flex: none;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.heroCta:hover .heroCtaArrow {
+  transform: translateY(3px);
+}
+
+.heroMapWrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.heroMapFigure {
+  width: 100%;
+  max-width: 630px;
+  margin: 0;
+  filter: drop-shadow(0 18px 34px rgb(41 62 28 / 0.14)) drop-shadow(0 5px 12px rgb(41 62 28 / 0.07));
+}
+
+.heroMapFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 600 / 480;
+  background: var(--sage);
+  -webkit-mask: url("/shapes/gujarat-map.svg") center / contain no-repeat;
+  mask: url("/shapes/gujarat-map.svg") center / contain no-repeat;
+}
+
+.heroMapImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 20%;
+  filter: contrast(1.03) saturate(1.04);
+}
+
+/* ---------- 2. Programme Origins (35:65) ---------- */
+.origins {
+  position: relative;
+  padding-block: clamp(20px, 2.5vw, 32px) clamp(92px, 9.5vw, 134px);
+}
+
+.originsWave {
+  height: clamp(68px, 7.5vw, 108px);
+}
+
+.originsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+  gap: clamp(24px, 3.5vw, 48px);
+  align-items: start;
+  padding-top: clamp(22px, 2.8vw, 34px);
+  border-top: 1px solid rgb(67 91 41 / 0.14);
+}
+
+.originsTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.42rem, 1.18rem + 0.85vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--forest);
+}
+
+.originsTitle em {
+  font-style: italic;
+  color: var(--olive);
+}
+
+.originsCopy {
+  display: flex;
+  gap: 1.15rem;
+  align-items: stretch;
+}
+
+.originsAccent {
+  flex: none;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--honey);
+}
+
+.originsParagraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  font-size: clamp(0.97rem, 0.94rem + 0.14vw, 1.03rem);
+  line-height: 1.7;
+  color: var(--text);
+}
+
+/* ---------- 3. Key Programme Aspects (Full-Width Organic Section) ---------- */
+.aspectsSection {
+  position: relative;
+  scroll-margin-top: 104px;
+  padding: clamp(28px, 3.2vw, 44px) 0 clamp(92px, 9.5vw, 132px);
+  color: var(--cream);
+  background:
+    radial-gradient(50% 56% at 22% 50%, rgb(138 157 96 / 0.34) 0%, rgb(96 125 67 / 0.12) 48%, transparent 76%),
+    linear-gradient(90deg, #607d43 0%, #547039 38%, #476333 72%, #3d572e 100%);
+}
+
+.aspectsInner {
+  position: relative;
+  z-index: 1;
+}
+
+.aspectsWave {
+  height: clamp(68px, 7.5vw, 108px);
+}
+
+.aspectsHeader {
+  max-width: 40rem;
+  margin-bottom: 24px;
+}
+
+.aspectsTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 1.35rem + 1.45vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.12;
+  color: #ffffff;
+  margin-bottom: 0.45rem;
+}
+
+.aspectsTitle em {
+  font-style: italic;
+  color: color-mix(in srgb, var(--honey) 45%, var(--cream));
+}
+
+.aspectsSubtitle {
+  font-size: clamp(0.96rem, 0.93rem + 0.14vw, 1.03rem);
+  line-height: 1.58;
+  color: rgb(248 244 233 / 0.88);
+}
+
+.aspectsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 30fr) minmax(0, 70fr);
+  gap: clamp(24px, 3vw, 40px);
+  align-items: start;
+}
+
+.aspectsMediaCol {
+  position: relative;
+}
+
+.aspectsPhotoWrap {
+  position: relative;
+  width: 100%;
+  height: 204px;
+  margin: 0;
+  filter: drop-shadow(0 14px 26px rgb(15 24 10 / 0.22));
+}
+
+.aspectsPhotoBackdrop,
+.aspectsPhotoFrame {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(
+    22px 0,
+    calc(100% - 14px) 0,
+    calc(100% - 7px) 1.8px,
+    calc(100% - 1.8px) 7px,
+    100% 14px,
+    100% calc(100% - 22px),
+    calc(100% - 22px) 100%,
+    14px 100%,
+    7px calc(100% - 1.8px),
+    1.8px calc(100% - 7px),
+    0 calc(100% - 14px),
+    0 22px
+  );
+}
+
+.aspectsPhotoBackdrop {
+  background: rgb(138 157 96 / 0.36);
+  transform: translate(8px, 10px);
+}
+
+.aspectsPhotoFrame {
+  overflow: hidden;
+  background: var(--forest);
+}
+
+.aspectsPhoto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+}
+
+/* Shared 4x2 aligned rows grid (35% + 35%) */
+.aspectsRowsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  column-gap: clamp(22px, 2.6vw, 36px);
+  align-items: start;
+}
+
+.aspectRow {
+  border-bottom: 1px solid rgb(248 244 233 / 0.18);
+  transition: border-color 350ms ease;
+}
+
+.aspectRowOpen {
+  border-bottom-color: rgb(255 182 0 / 0.45);
+}
+
+.aspectRow:nth-child(4),
+.aspectRow:nth-child(8) {
+  border-bottom: 0;
+}
+
+.aspectTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  width: 100%;
+  padding-block: 11px;
+  padding-inline: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.aspectTrigger:focus {
+  outline: none;
+}
+
+.aspectTrigger:focus-visible {
+  outline: 2px solid var(--honey);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.aspectRow:nth-child(1) .aspectTrigger,
+.aspectRow:nth-child(5) .aspectTrigger {
+  padding-top: 2px;
+}
+
+.aspectRow:nth-child(4) .aspectTrigger,
+.aspectRow:nth-child(8) .aspectTrigger {
+  padding-bottom: 2px;
+}
+
+.aspectTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.aspectNum {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--honey);
+  flex: none;
+}
+
+.aspectIcon {
+  width: 15px;
+  height: 15px;
+  color: rgb(248 244 233 / 0.72);
+  flex: none;
+}
+
+.aspectName {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.26;
+  color: #ffffff;
+  transition: color 300ms ease;
+}
+
+.aspectTrigger:hover .aspectName {
+  color: color-mix(in srgb, var(--honey) 55%, #ffffff);
+}
+
+.aspectRowOpen .aspectName {
+  color: var(--honey);
+}
+
+.aspectChevron {
+  flex: none;
+  color: var(--honey);
+  transition: transform 480ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.aspectChevronOpen {
+  transform: rotate(180deg);
+}
+
+.aspectBodyWrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 500ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.aspectRowOpen .aspectBodyWrap {
+  grid-template-rows: 1fr;
+}
+
+.aspectBodyInner {
+  overflow: hidden;
+}
+
+.aspectDesc {
+  font-size: 0.875rem;
+  line-height: 1.54;
+  color: rgb(248 244 233 / 0.88);
+  padding-bottom: 12px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 180ms ease,
+    transform 220ms ease;
+}
+
+.aspectRowOpen .aspectDesc {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 320ms var(--ease-out) 160ms,
+    transform 360ms var(--ease-out) 140ms;
+}
+
+/* ---------- 4. Impact Story (Editorial Magazine Spread) ---------- */
+.impactSection {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding-block: clamp(28px, 3.4vw, 44px) clamp(32px, 4vw, 52px);
+  background:
+    radial-gradient(46% 54% at 14% 28%, rgb(255 182 0 / 0.08), transparent 72%),
+    radial-gradient(50% 60% at 86% 62%, rgb(226 235 198 / 0.24), transparent 72%),
+    #faf5e9;
+}
+
+.impactHeaderBlock {
+  display: flex;
+  align-items: stretch;
+  gap: 0.95rem;
+  margin-bottom: clamp(20px, 2.4vw, 28px);
+}
+
+.impactHeaderAccent {
+  flex: none;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--honey);
+}
+
+.impactHeaderBlock .eyebrow {
+  margin-bottom: 0.35rem;
+}
+
+.impactTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 1.3rem + 1.45vw, 2.45rem);
+  font-weight: 600;
+  line-height: 1.08;
+  color: var(--forest);
+  margin: 0;
+}
+
+.impactTitle em {
+  font-style: italic;
+  color: var(--olive);
+}
+
+.impactGrid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
+  gap: clamp(28px, 3.8vw, 48px);
+  align-items: center;
+}
+
+.impactMediaStage {
+  position: relative;
+}
+
+.impactBody {
+  position: relative;
+}
+
+.impactEditorialCol {
+  position: relative;
+}
+
+.impactPhotoMain {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+
+.impactShapeFrame {
+  position: relative;
+  aspect-ratio: 698 / 365;
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask: url("/shapes/utmt-silhouette.svg") center / 100% 100% no-repeat;
+  mask: url("/shapes/utmt-silhouette.svg") center / 100% 100% no-repeat;
+  background: var(--sage);
+  filter: drop-shadow(0 16px 30px rgb(41 62 28 / 0.14));
+}
+
+.impactImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 44%;
+}
+
+.impactCaption {
+  margin-top: 0.65rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.personHeader {
+  margin-bottom: 0.5rem;
+}
+
+.personName {
+  font-family: var(--font-display);
+  font-size: clamp(1.14rem, 1.04rem + 0.35vw, 1.34rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--forest);
+  margin: 0;
+}
+
+.personRole {
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+
+.storyParagraph {
+  font-size: clamp(0.97rem, 0.94rem + 0.14vw, 1.03rem);
+  line-height: 1.66;
+  color: var(--text);
+}
+
+.storyParagraph + .storyParagraph {
+  margin-top: 0.9rem;
+}
+
+.impactStat {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(67 91 41 / 0.14);
+}
+
+.impactStatVal {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: clamp(1.95rem, 1.55rem + 1.15vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--forest);
+}
+
+.impactStatLabel {
+  padding-left: 1.1rem;
+  border-left: 1px solid rgb(67 91 41 / 0.2);
+  font-size: 0.9rem;
+  line-height: 1.44;
+  color: var(--text-muted);
+}
+
+/* Full-width compact quotation strip */
+.quoteStrip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(18px, 2.6vw, 36px);
+  margin-top: clamp(16px, 2vw, 24px);
+  padding: clamp(16px, 2vw, 22px) clamp(20px, 2.8vw, 34px);
+  border-radius: 26px 10px 26px 10px;
+  border: 1px solid rgb(67 91 41 / 0.14);
+  background: linear-gradient(108deg, #fcfaf2 0%, #f1f5e3 58%, #e6eed1 100%);
+}
+
+.pullQuote {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.pullQuoteMark {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: 2.35rem;
+  line-height: 0.72;
+  color: var(--honey);
+  margin-top: 0.18rem;
+  user-select: none;
+}
+
+.pullQuoteBody {
+  min-width: 0;
+}
+
+.pullQuoteText {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.04rem, 0.96rem + 0.28vw, 1.18rem);
+  line-height: 1.46;
+  color: var(--forest);
+}
+
+.pullQuoteBy {
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+
+/* Compact botanical-green CTA with golden arrow */
+.storyExpandBtn {
+  flex: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.74rem 1.35rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--forest);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+}
+
+.storyExpandBtn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--olive);
+  transform: translateY(101%);
+  transition: transform 0.4s var(--ease-out);
+}
+
+.storyExpandBtn:hover {
+  transform: translateY(-1px);
+}
+
+.storyExpandBtn:hover::before {
+  transform: translateY(0);
+}
+
+.storyExpandArrow {
+  display: inline-block;
+  color: var(--honey);
+  transition: transform 0.32s var(--ease-out);
+}
+
+.storyExpandBtn:hover .storyExpandArrow {
+  transform: translateX(3px);
+}
+
+.storyExpandArrowUp {
+  transform: rotate(-90deg);
+}
+
+.storyExpandBtn:hover .storyExpandArrowUp {
+  transform: rotate(-90deg) translateX(3px);
+}
+
+.expandedStoryWrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 500ms var(--ease-out),
+    opacity 380ms ease;
+}
+
+.expandedStoryOpen {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.expandedStoryInner {
+  overflow: hidden;
+}
+
+.expandedStory {
+  width: 100%;
+  margin-top: 1.6rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgb(67 91 41 / 0.16);
+}
+
+.inlineQuote {
+  margin: 0.95rem 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--honey);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.02rem;
+  line-height: 1.56;
+  color: var(--forest);
+}
+
+/* ---------- 5. Compact Growing Together (Single Horizontal Row) ---------- */
+.communitiesSection {
+  position: relative;
+  padding: clamp(40px, 4.5vw, 60px) 0 clamp(96px, 9.5vw, 136px);
+  background: linear-gradient(180deg, #faf5e9 0%, #edf3dc 62%, #e3ebc8 100%);
+}
+
+.communitiesRow {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) auto auto minmax(0, 0.72fr);
+  gap: clamp(20px, 2.8vw, 44px);
+  align-items: center;
+}
+
+.communitiesTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.3rem + 1.35vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--forest);
+}
+
+.communitiesTitle em {
+  font-style: italic;
+  color: var(--olive);
+}
+
+.communityStatItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-left: clamp(18px, 2.4vw, 32px);
+  border-left: 1px solid rgb(67 91 41 / 0.18);
+}
+
+.communityStatValue {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 1.45rem + 1.25vw, 2.55rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--forest);
+}
+
+.communityStatLabel {
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+  max-width: 14rem;
+}
+
+.communitiesMapWrap {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.communitiesMapBox {
+  position: relative;
+  width: 100%;
+  max-width: 240px;
+  aspect-ratio: 600 / 480;
+}
+
+.communitiesMapFill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg, rgb(138 157 96 / 0.38) 0%, rgb(96 125 67 / 0.5) 100%);
+  -webkit-mask: url("/shapes/gujarat-map.svg") center / contain no-repeat;
+  mask: url("/shapes/gujarat-map.svg") center / contain no-repeat;
+}
+
+.mapMarker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.mapMarkerDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--honey);
+  border: 2px solid var(--forest);
+  flex: none;
+}
+
+.mapMarkerLabel {
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  background: rgb(250 245 233 / 0.94);
+  border: 1px solid rgb(67 91 41 / 0.22);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--forest);
+  white-space: nowrap;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .aspectsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .aspectsPhotoWrap {
+    position: relative;
+    inset: auto;
+    max-width: 420px;
+    height: auto;
+    aspect-ratio: 698 / 440;
+  }
+
+  .communitiesRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .communityStatItem {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .communitiesMapWrap {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 860px) {
+  .heroGrid,
+  .originsGrid,
+  .impactGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .heroMapWrap {
+    order: -1;
+  }
+
+  .heroMapFigure {
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 680px) {
+  .aspectsRowsGrid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-auto-flow: row;
+  }
+
+  .aspectRow:nth-child(4) {
+    border-bottom: 1px solid rgb(248 244 233 / 0.18);
+    padding-bottom: 14px;
+  }
+
+  .aspectRow:nth-child(5) {
+    padding-top: 14px;
+  }
+
+  .communitiesRow {
+    grid-template-columns: 1fr;
+  }
+
+  .quoteStrip {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroCta,
+  .heroCta::before,
+  .heroCtaArrow,
+  .storyExpandArrow,
+  .expandedStoryWrap,
+  .aspectRow,
+  .aspectName,
+  .aspectChevron,
+  .aspectBodyWrap,
+  .aspectDesc {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

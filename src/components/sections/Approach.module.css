@@ -1,0 +1,50 @@
+/* --------------------------------------------------------------------------
+   Our Approach.
+   Understated natural atmosphere: warm ivory (#F8F5EB) dominant base with
+   asymmetrical, boundary-free washes of soft honey-yellow (#E9C775) and
+   muted botanical-green (#A8BD7B), preserving top/bottom wave transitions.
+   -------------------------------------------------------------------------- */
+.approach {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding-block: clamp(56px, 5.5vw, 84px) clamp(36px, 3.6vw, 48px);
+  background: linear-gradient(180deg,
+      #dce6b5 0%,
+      #ebf0d6 6%,
+      #f8f5eb 14%,
+      #f8f5eb 88%,
+      #e2ebc6 100%);
+}
+
+.approachContainer {
+  width: min(100% - 2 * clamp(20px, 4vw, 52px), 1380px);
+  margin-inline: auto;
+}
+
+/* Asymmetrical, gradual CSS gradient washes that dissolve seamlessly into #F8F5EB */
+.approach::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(48% 32% at 4% 12%, rgb(233 199 117 / 0.24) 0%, rgb(233 199 117 / 0.08) 48%, rgb(248 245 235 / 0) 80%),
+    radial-gradient(52% 36% at 98% 36%, rgb(168 189 123 / 0.28) 0%, rgb(168 189 123 / 0.1) 50%, rgb(248 245 235 / 0) 82%),
+    radial-gradient(46% 32% at 2% 66%, rgb(168 189 123 / 0.22) 0%, rgb(233 199 117 / 0.1) 48%, rgb(248 245 235 / 0) 80%),
+    radial-gradient(48% 30% at 92% 86%, rgb(233 199 117 / 0.2) 0%, rgb(168 189 123 / 0.14) 50%, rgb(248 245 235 / 0) 82%);
+  -webkit-mask: linear-gradient(180deg, transparent 0%, #000 7%, #000 94%, transparent 100%);
+  mask: linear-gradient(180deg, transparent 0%, #000 7%, #000 94%, transparent 100%);
+}
+
+.transitionHills {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: clamp(86px, 9.5vw, 136px);
+  z-index: 0;
+  pointer-events: none;
+}

@@ -1,0 +1,131 @@
+.root {
+  position: relative;
+  aspect-ratio: 698 / 384;
+  width: 100%;
+  /* Shadow follows the silhouette edge (box-shadow would be clipped) */
+  filter: drop-shadow(0 18px 26px rgb(41 62 28 / 0.16));
+}
+
+.frame,
+.backdrop {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: url("/shapes/utmt-silhouette.svg") center / 100% 100% no-repeat;
+  mask: url("/shapes/utmt-silhouette.svg") center / 100% 100% no-repeat;
+}
+
+.frame {
+  overflow: hidden;
+  background: var(--sage);
+}
+
+/* Soft green grade over every photo so mixed sources sit together */
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgb(248 244 233 / 0) 45%, rgb(41 62 28 / 0.22) 100%);
+  pointer-events: none;
+}
+
+/* --zoom (optional, per image) tightens the crop around the focal point,
+   which is set as transform-origin inline */
+.image {
+  object-fit: cover;
+  filter: saturate(0.94) contrast(1.03);
+  transform: scale(calc(var(--zoom, 1) * 1.001));
+  transition: transform 1.6s var(--ease-soft);
+}
+
+.root:hover .image {
+  transform: scale(calc(var(--zoom, 1) * 1.035));
+}
+
+/* Offset brand silhouette — the green shape from the brand guidelines */
+.backdrop {
+  background: var(--gradient-silhouette);
+  transform: translate(2.6%, 5.2%);
+  opacity: 0.78;
+  transition: transform 1.4s var(--ease-soft);
+}
+
+/* Flat: the photograph is part of the page, not a floating card */
+.flat {
+  filter: none;
+}
+
+.withBackdrop:hover .backdrop {
+  transform: translate(3.4%, 6.6%);
+}
+
+/* --------------------------------------------------------------------------
+   Breakout — part of the subject escapes the silhouette.
+   The photo shows the subject inside the frame; the cutout layer is masked to
+   everything OUTSIDE the silhouette, so it only paints where the subject
+   continues past the edge. No overlap = nothing to misregister.
+   -------------------------------------------------------------------------- */
+
+/* Depth parallax: the photo drifts inside the fixed silhouette, driven by an
+   ancestor's --depth (-1…1, see ScrollDepth). The wing's frame box applies the
+   IDENTICAL transform (same box size, same origin), so photo and wing move as
+   one and the wing stays continuous across the edge. A 4.5% scale gives the
+   bleed the ±1.6% drift needs. Natural colour; no hover zoom. */
+.withBreakout {
+  --breakout-shift: translate3d(0, calc(var(--depth, 0) * -1.6%), 0) scale(1.045);
+}
+
+/* Small screens: no drift, and no scale — keeps the wing tip inside the page gutter */
+@media (max-width: 700px) {
+  .withBreakout {
+    --breakout-shift: none;
+  }
+}
+
+.withBreakout .image,
+.withBreakout:hover .image {
+  filter: none;
+  transform: var(--breakout-shift);
+  transition: none;
+  will-change: transform;
+}
+
+/* Layer extends 20% above and 10% right of the frame so the cutout can live
+   there; the silhouette is placed back on the frame rect inside it
+   (size 100/110 × 100/120; offset = full slack vertically, none horizontally). */
+.breakout {
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  /* filter runs before mask: a whisper of shadow, clipped to the page side */
+  filter: drop-shadow(0 3px 5px rgb(41 62 28 / 0.1));
+  -webkit-mask:
+    linear-gradient(#000 0 0),
+    url("/shapes/utmt-silhouette.svg") 0% 100% / 90.9091% 83.3333% no-repeat;
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) exclude,
+    url("/shapes/utmt-silhouette.svg") 0% 100% / 90.9091% 83.3333% no-repeat;
+}
+
+/* The frame rect, in the enlarged layer's coordinates */
+.breakoutFrame {
+  position: absolute;
+  top: 16.6667%;
+  left: 0;
+  width: 90.9091%;
+  height: 83.3333%;
+  transform: var(--breakout-shift);
+  will-change: transform;
+}
+
+.cutoutBox {
+  position: absolute;
+  display: block;
+}
+
+.cutout {
+  object-fit: fill;
+}

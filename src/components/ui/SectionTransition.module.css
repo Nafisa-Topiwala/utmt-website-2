@@ -1,0 +1,14 @@
+.transition {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: clamp(104px, 11.5vw, 174px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.flip {
+  transform: scaleX(-1);
+}

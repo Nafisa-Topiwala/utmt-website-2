@@ -1,0 +1,638 @@
+/* --------------------------------------------------------------------------
+   Global Floating Navigation Bar — matches the approved UTMT Society mockup.
+   Three connected elements:
+   1. Forest-green brand-shaped logo container (with overlapping circular logo)
+   2. Continuous warm ivory navigation strip
+   3. Prominent honey-yellow brand-shaped Donate Now CTA
+   -------------------------------------------------------------------------- */
+.header {
+  --nav-h: 58px;
+  --logo-size: 74px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  view-transition-name: site-navbar;
+  padding-top: clamp(16px, 2vw, 24px);
+  pointer-events: none;
+  transition: padding-top 0.35s var(--ease-out);
+}
+
+.scrolled {
+  --nav-h: 50px;
+  --logo-size: 64px;
+  padding-top: 10px;
+}
+
+.container {
+  pointer-events: auto;
+}
+
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--nav-h);
+  transition: height 0.35s var(--ease-out);
+}
+
+.barBackdrop {
+  position: absolute;
+  inset: -28px -46px -50px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 44px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgb(248 244 233 / 0.68) 28px,
+    rgb(248 244 233 / 0.68) calc(100% - 50px),
+    rgb(248 244 233 / 0.28) calc(100% - 22px),
+    transparent 100%
+  );
+  transition: opacity 0.35s var(--ease-out);
+}
+
+.scrolled .barBackdrop {
+  opacity: 1;
+}
+
+@supports ((backdrop-filter: blur(22px)) or (-webkit-backdrop-filter: blur(22px))) {
+  .barBackdrop {
+    background: rgb(248 244 233 / 0.34);
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
+    -webkit-mask-image:
+      linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgb(0 0 0 / 0.65) 14px,
+        black 28px,
+        black calc(100% - 48px),
+        rgb(0 0 0 / 0.52) calc(100% - 24px),
+        rgb(0 0 0 / 0.16) calc(100% - 10px),
+        transparent 100%
+      ),
+      linear-gradient(
+        to right,
+        transparent 0%,
+        rgb(0 0 0 / 0.35) 16px,
+        black 46px,
+        black calc(100% - 46px),
+        rgb(0 0 0 / 0.35) calc(100% - 16px),
+        transparent 100%
+      );
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgb(0 0 0 / 0.65) 14px,
+        black 28px,
+        black calc(100% - 48px),
+        rgb(0 0 0 / 0.52) calc(100% - 24px),
+        rgb(0 0 0 / 0.16) calc(100% - 10px),
+        transparent 100%
+      ),
+      linear-gradient(
+        to right,
+        transparent 0%,
+        rgb(0 0 0 / 0.35) 16px,
+        black 46px,
+        black calc(100% - 46px),
+        rgb(0 0 0 / 0.35) calc(100% - 16px),
+        transparent 100%
+      );
+    mask-composite: intersect;
+  }
+}
+
+/* ---------- 1. Left: Forest-green brand-shaped logo container ---------- */
+.brand {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.72rem;
+  height: var(--nav-h);
+  padding: 0 1.65rem 0 0.9rem;
+  color: var(--cream);
+  transition: height 0.35s var(--ease-out);
+}
+
+.brandBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 16px rgb(22 36 14 / 0.18));
+}
+
+.logoBadge {
+  position: relative;
+  flex: none;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgb(20 33 14 / 0.22);
+  overflow: hidden;
+  transition:
+    width 0.35s var(--ease-out),
+    height 0.35s var(--ease-out);
+}
+
+.logoImg {
+  object-fit: contain;
+}
+
+.brandDivider {
+  width: 1px;
+  height: 54%;
+  background: rgb(248 244 233 / 0.45);
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 0.88rem + 0.22vw, 1.08rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+  white-space: nowrap;
+}
+
+.wordmarkLine {
+  display: block;
+}
+
+/* ---------- 2. Centre: Continuous warm ivory navigation strip ---------- */
+.strip {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  height: var(--nav-h);
+  margin-left: -24px;
+  padding: 0 5px 0 32px;
+  background: var(--cream);
+  border: 1.5px solid rgb(248 244 233 / 0.94);
+  border-radius: 0 14px 20px 0;
+  box-shadow: 0 8px 24px rgb(22 36 14 / 0.14);
+  transition:
+    height 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out);
+}
+
+.scrolled .strip {
+  box-shadow: 0 10px 28px rgb(22 36 14 / 0.2);
+}
+
+.desktopNav {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* Cropped glow & bottom golden underline layer inside .strip */
+.indicatorLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.activeGlow {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: clamp(94px, 8.2vw, 120px);
+  height: clamp(94px, 8.2vw, 120px);
+  border-radius: 50%;
+  background: radial-gradient(circle,
+      rgb(255 182 0 / 0.3) 0%,
+      rgb(255 182 0 / 0.14) 36%,
+      rgb(255 182 0 / 0.04) 62%,
+      rgb(255 182 0 / 0) 74%);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.activeUnderline {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2.5px;
+  border-radius: 999px;
+  background: var(--honey);
+  opacity: 0;
+  will-change: transform, width, opacity;
+}
+
+.indicatorVisible {
+  opacity: 1;
+}
+
+.indicatorAnimate {
+  transition:
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: clamp(0.9rem, 1.6vw, 1.75rem);
+}
+
+.navItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.navLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.35rem 0.1rem;
+  margin: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: clamp(0.84rem, 0.8rem + 0.12vw, 0.92rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--forest);
+  white-space: nowrap;
+  transition: color 0.22s var(--ease-out);
+}
+
+/* Reserve bold width without affecting vertical centering */
+.navLabelText {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.navLabelText::before {
+  content: attr(data-text);
+  display: block;
+  font-weight: 700;
+  height: 0;
+  line-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  user-select: none;
+  pointer-events: none;
+}
+
+.navLink:hover,
+.navLinkOpen {
+  color: var(--olive);
+}
+
+.navLinkCurrent {
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.navLink:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.navLink:focus-visible {
+  outline: 2px solid rgb(67 91 41 / 0.65);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.chevron {
+  display: block;
+  flex: none;
+  transition: transform 0.22s var(--ease-out);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* Warm, minimal dropdown menu */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: -0.6rem;
+  min-width: 196px;
+  padding: 0.5rem;
+  border-radius: 14px;
+  background: var(--cream);
+  border: 1px solid rgb(67 91 41 / 0.12);
+  box-shadow: 0 12px 28px rgb(28 43 19 / 0.14);
+  z-index: 60;
+}
+
+/* Invisible hover bridge so moving from .navLink into .dropdown never hits a gap */
+.dropdown::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  top: -14px;
+  height: 16px;
+}
+
+.dropdownLink {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.52rem 0.8rem;
+  border-radius: 9px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--forest);
+  transition:
+    background-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out);
+}
+
+.dropdownLink:hover {
+  background: var(--sage);
+  color: var(--olive);
+}
+
+.dropdownLinkActive {
+  background: rgb(232 239 207 / 0.72);
+  color: var(--forest);
+  font-weight: 700;
+}
+
+.dropdownLinkActive::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--honey);
+}
+
+/* ---------- 3. Right: Honey-yellow brand-shaped Donate Now CTA ---------- */
+.donateBtn {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--nav-h) - 10px);
+  padding: 0 1.45rem 0 1.75rem;
+  color: var(--forest);
+  transition:
+    height 0.35s var(--ease-out),
+    filter 0.25s var(--ease-out);
+}
+
+.donateBtn:hover {
+  filter: brightness(1.03);
+}
+
+.donateRipple {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: center;
+  filter:
+    drop-shadow(0 0 10px rgb(255 184 0 / 0.55))
+    drop-shadow(0 0 4px rgb(255 184 0 / 0.38));
+  will-change: transform, opacity;
+}
+
+.donateRipple1 {
+  animation: donateRippleIdle 3.1s cubic-bezier(0.22, 0.61, 0.36, 1) 0.3s infinite;
+}
+
+.donateRipple2 {
+  animation: donateRippleIdle 3.1s cubic-bezier(0.22, 0.61, 0.36, 1) 0.6s infinite;
+}
+
+.donateBtn:hover .donateRipple1,
+.donateBtn:hover .donateRipple2 {
+  animation: none;
+  opacity: 0;
+}
+
+.donateBtn:hover .donateRippleHover {
+  animation: donateRippleHover 1.4s cubic-bezier(0.22, 0.61, 0.36, 1) 1 forwards;
+}
+
+@keyframes donateRippleIdle {
+  0% {
+    opacity: 0;
+    transform: scale(1, 1);
+  }
+  5% {
+    opacity: 0.9;
+    transform: scale(1.015, 1.04);
+  }
+  24% {
+    opacity: 0.62;
+    transform: scale(1.06, 1.22);
+  }
+  64% {
+    opacity: 0;
+    transform: scale(1.14, 1.52);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.14, 1.52);
+  }
+}
+
+@keyframes donateRippleHover {
+  0% {
+    opacity: 0.92;
+    transform: scale(1, 1);
+  }
+  30% {
+    opacity: 0.6;
+    transform: scale(1.06, 1.22);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.14, 1.52);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .donateRipple {
+    display: none;
+  }
+}
+
+.donateBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.donateLabel {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-family: var(--font-body);
+  font-size: clamp(0.86rem, 0.82rem + 0.12vw, 0.94rem);
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  color: var(--forest);
+  white-space: nowrap;
+}
+
+.donateArrow {
+  transition: transform 0.22s var(--ease-out);
+}
+
+.donateBtn:hover .donateArrow {
+  transform: translate(2px, -2px);
+}
+
+/* ---------- Mobile / Tablet ---------- */
+.menuBtn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  margin-right: 0.25rem;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--forest);
+  cursor: pointer;
+}
+
+.mobileDrawer {
+  margin-top: 0.65rem;
+  padding: 1rem 1.2rem;
+  border-radius: 18px;
+  background: var(--cream);
+  border: 1px solid rgb(67 91 41 / 0.14);
+  box-shadow: 0 16px 36px rgb(22 36 14 / 0.18);
+}
+
+.mobileList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.mobileTrigger,
+.mobileLink {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.72rem 0.35rem;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--forest);
+  text-align: left;
+  cursor: pointer;
+}
+
+.mobileSubList {
+  padding: 0.15rem 0 0.55rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  border-left: 1.5px solid rgb(67 91 41 / 0.2);
+}
+
+.mobileSubLink {
+  display: block;
+  padding: 0.42rem 0.4rem;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+@media (max-width: 1059px) {
+  .desktopNav {
+    display: none;
+  }
+
+  .menuBtn {
+    display: inline-flex;
+  }
+
+  .strip {
+    justify-content: flex-end;
+    gap: 0.35rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    --nav-h: 50px;
+    --logo-size: 60px;
+  }
+
+  .brand {
+    padding: 0 1.25rem 0 0.65rem;
+    gap: 0.55rem;
+  }
+
+  .wordmark {
+    font-size: 0.88rem;
+  }
+
+  .donateBtn {
+    padding: 0 1rem 0 1.2rem;
+  }
+
+  .donateLabel {
+    font-size: 0.82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barBackdrop,
+  .indicatorAnimate {
+    transition-duration: 0.01ms !important;
+  }
+}

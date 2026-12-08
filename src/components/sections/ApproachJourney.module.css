@@ -1,0 +1,441 @@
+/* --------------------------------------------------------------------------
+   Our Approach — Sticky Intro + Spacious Six-Stage Guided Journey.
+
+   ≥1024px  2-column grid: sticky intro + stage tracker on the left;
+            spacious alternating [photo | vine lane | card] stages on the right.
+   761–1023 Static intro above; alternating [photo | vine lane | card] below.
+   ≤760     Static intro above; single-column timeline with vine on the left.
+   -------------------------------------------------------------------------- */
+
+.layout {
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(270px, 320px) minmax(0, 1fr);
+    column-gap: clamp(32px, 3.8vw, 58px);
+    align-items: start;
+  }
+}
+
+@media (min-width: 1280px) {
+  .layout {
+    grid-template-columns: minmax(300px, 345px) minmax(0, 1fr);
+  }
+}
+
+/* ---------- Sticky Introductory Section ---------- */
+.intro {
+  position: relative;
+  z-index: 4;
+}
+
+@media (min-width: 1024px) {
+  .intro {
+    position: sticky;
+    top: clamp(96px, 12vh, 132px);
+    align-self: start;
+  }
+}
+
+.title {
+  margin-top: 0.95rem;
+  font-size: clamp(2rem, 1.25rem + 2vw, 3.05rem);
+  line-height: 1;
+  letter-spacing: -0.008em;
+}
+
+.line {
+  display: block;
+}
+
+.body {
+  margin-top: 1.15rem;
+  max-width: 21rem;
+  font-size: clamp(1rem, 0.95rem + 0.18vw, 1.1rem);
+  line-height: 1.62;
+  color: var(--text);
+  text-wrap: pretty;
+}
+
+/* Heading lines rise a short distance, one after another */
+:global(.js) .line[data-reveal]:not(:global(.is-visible)) {
+  transform: translate3d(0, 0.4em, 0);
+}
+
+/* ---------- Stage Counter & Honey-Yellow Progress Indicator ---------- */
+.tracker {
+  margin-top: 1.75rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgb(67 91 41 / 0.14);
+  max-width: 20rem;
+}
+
+.trackerMeta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.counter {
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.counterCurrent {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.counterTotal {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.stageName {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--olive);
+  text-align: right;
+  text-wrap: balance;
+}
+
+.progressTrack {
+  position: relative;
+  margin-top: 0.6rem;
+  height: 2.5px;
+  width: 100%;
+  border-radius: 999px;
+  background: rgb(67 91 41 / 0.16);
+  overflow: hidden;
+}
+
+.progressFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--honey);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* Below 1024px: intro sits above the journey */
+@media (max-width: 1023px) {
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 2.5rem;
+    align-items: end;
+    margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .intro > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .body {
+    max-width: 24rem;
+  }
+
+  .tracker {
+    grid-column: 1 / -1;
+    max-width: 22rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Guided Journey & Connecting Line ---------- */
+.journey {
+  --lane: clamp(80px, 7.5vw, 108px);
+  --amp: 20px;
+  --gap: clamp(96px, 10vw, 144px);
+  position: relative;
+}
+
+.path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.track,
+.draw {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Faint dotted route ahead */
+.track {
+  stroke: rgb(67 91 41 / 0.16);
+  stroke-width: 1.35;
+  stroke-dasharray: 2 6;
+}
+
+.draw {
+  stroke: rgb(67 91 41 / 0.72);
+  stroke-width: 1.85;
+  opacity: 0;
+}
+
+/* ---------- Alternating Stages (Desktop & Tablet) ---------- */
+.steps {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  padding-top: 38px;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) var(--lane) minmax(0, 0.95fr);
+  grid-template-areas: "media lane card";
+  align-items: center;
+}
+
+.step[data-side="right"] {
+  grid-template-columns: minmax(0, 0.95fr) var(--lane) minmax(0, 1.05fr);
+  grid-template-areas: "card lane media";
+}
+
+.media {
+  grid-area: media;
+  position: relative;
+  z-index: 2;
+}
+
+.lane {
+  grid-area: lane;
+  align-self: stretch;
+  position: relative;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.pill,
+.dot {
+  position: absolute;
+  z-index: 4;
+  transform: translate(-50%, -50%);
+}
+
+.pill {
+  left: 50%;
+  top: calc(var(--gap) * -0.44);
+  min-width: 2.7rem;
+  padding: 0.22rem 0.64rem;
+  border-radius: 999px;
+  background: rgb(232 239 207 / 0.94);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: rgb(67 91 41 / 0.62);
+  transition:
+    background 0.55s var(--ease-soft),
+    color 0.55s var(--ease-soft);
+}
+
+.step:first-child .pill {
+  top: -28px;
+}
+
+.dot {
+  left: calc(50% + var(--sway, 1) * var(--amp));
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 1.75px solid rgb(67 91 41 / 0.45);
+  transition:
+    background 0.5s var(--ease-soft),
+    border-color 0.5s var(--ease-soft),
+    box-shadow 0.7s var(--ease-soft),
+    transform 0.5s var(--ease-soft);
+}
+
+.pill.reached {
+  background: var(--sage-deep);
+  color: var(--forest);
+}
+
+.dot.reached {
+  background: var(--honey);
+  border-color: var(--cream);
+  box-shadow: 0 0 0 2px var(--honey), 0 0 0 6px rgb(255 182 0 / 0.18);
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+.step:last-child .dot.reached {
+  box-shadow: 0 0 0 2.5px var(--honey), 0 0 0 8px rgb(255 182 0 / 0.22);
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+/* ---------- Editorial Text Cards ---------- */
+.card {
+  grid-area: card;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 1.05rem;
+  row-gap: 0.42rem;
+  align-items: start;
+  padding: clamp(1.4rem, 1.85vw, 1.8rem) clamp(1.5rem, 2vw, 1.95rem);
+  border-radius: 22px;
+  border: 1px solid rgb(67 91 41 / 0.14);
+  background: linear-gradient(142deg, #fffcf2 0%, #f7f5e8 56%, #f2f1df 100%);
+  box-shadow:
+    0 12px 28px -18px rgb(41 62 28 / 0.16),
+    0 4px 12px -6px rgb(41 62 28 / 0.08);
+  transition:
+    opacity 0.95s var(--ease-out),
+    transform 0.95s var(--ease-out),
+    box-shadow 450ms var(--ease-out),
+    border-color 450ms var(--ease-out);
+}
+
+.stageReached .card {
+  border-color: rgb(67 91 41 / 0.24);
+  box-shadow:
+    0 20px 38px -18px rgb(41 62 28 / 0.24),
+    0 8px 18px -8px rgb(67 91 41 / 0.12);
+}
+
+.iconWrap {
+  grid-row: 1 / span 2;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #dfe8bd 0%, #c9d9a3 100%);
+  isolation: isolate;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.iconWrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: #f6db8b;
+  opacity: 0;
+  transition: opacity 450ms var(--ease-out);
+}
+
+.stageReached .iconWrap::before {
+  opacity: 1;
+}
+
+.icon {
+  color: #405c29;
+}
+
+.cardTitle {
+  font-family: var(--font-body);
+  font-size: clamp(1.14rem, 1.04rem + 0.28vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.008em;
+  color: var(--forest);
+}
+
+.cardText {
+  font-size: clamp(0.94rem, 0.9rem + 0.16vw, 1.02rem);
+  line-height: 1.58;
+  color: var(--text);
+  text-wrap: pretty;
+}
+
+/* ---------- Photographic & Content Reveals (only when JS runs) ---------- */
+:global(.js) .media {
+  transition:
+    opacity 0.95s var(--ease-out),
+    transform 0.95s var(--ease-out);
+}
+
+:global(.js) .card {
+  transition:
+    opacity 0.95s var(--ease-out),
+    transform 0.95s var(--ease-out),
+    box-shadow 450ms var(--ease-out),
+    border-color 450ms var(--ease-out);
+  transition-delay: 0.1s, 0.1s, 0ms, 0ms;
+}
+
+:global(.js) .step:not(.active) .media {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+
+:global(.js) .step:not(.active) .card {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1023px) {
+  .journey {
+    --lane: 72px;
+    --amp: 14px;
+    --gap: 68px;
+  }
+}
+
+/* ---------- Mobile: single-column timeline, line on the left ---------- */
+@media (max-width: 760px) {
+  .journey {
+    --lane: 42px;
+    --amp: 0px;
+    --gap: 54px;
+  }
+
+  .step,
+  .step[data-side="right"] {
+    grid-template-columns: var(--lane) minmax(0, 1fr);
+    grid-template-areas:
+      "lane media"
+      "lane card";
+    row-gap: 0.85rem;
+    align-items: start;
+  }
+
+  .lane {
+    grid-row: 1 / span 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.js) .media,
+  :global(.js) .card {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

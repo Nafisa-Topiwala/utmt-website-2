@@ -1,0 +1,10 @@
+.hills {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: clamp(86px, 9.5vw, 136px);
+  z-index: 0;
+  pointer-events: none;
+}
